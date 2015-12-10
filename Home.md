@@ -139,6 +139,9 @@ The 0 are for those comments that did not have any bank informed or have multipl
       labs(title = "Average Very Negative Sentiment Score For Each Bank") + 
       xlab('Banks') + ylab('Average Score')
 
+![](http://carvalhodeoliveiral.students.cofc.edu/pictures/Rplot05.png)
+![](http://carvalhodeoliveiral.students.cofc.edu/pictures/Rplot06.png)
+![](http://carvalhodeoliveiral.students.cofc.edu/pictures/Rplot08.png)
 
 
 Also there were made 4 word clouds for each one of the banks with the words that appeared the most in the comments of each of the banks.
