@@ -158,6 +158,34 @@ The 0 are for those comments that did not have any bank informed or have multipl
 Also there were made 4 word clouds for each one of the banks with the words that appeared the most in the comments of each of the banks.
 (See the word clouds and the code bellow.)
 
+
+    createWordCloud = function(dataset){
+  
+      corpus <- Corpus(DataframeSource(dataset))
+  
+      corpus <- tm_map(corpus, removeWords, c("twit_hndl", "ADDRESS","name", "twit","twithndlbankc", "hndl", "twit_hndl_banka","twit_hndl_bankc", "banka"))
+      corpus <- tm_map(corpus, stripWhitespace)
+      corpus <- tm_map(corpus, removePunctuation)
+      corpus <- tm_map(corpus, removeNumbers)
+      corpus <- tm_map(corpus, removeWords, stopwords("english"))
+  
+      dtm <- DocumentTermMatrix(corpus)
+      tdm <- TermDocumentMatrix(corpus)
+  
+      freq <- colSums(as.matrix(dtm))   
+      length(freq)   
+      ord <- order(freq)   
+      m <- as.matrix(dtm)   
+      dim(m)   
+  
+      freq <- colSums(as.matrix(dtm))   
+      freq  
+      dtms <- removeSparseTerms(dtm, 0.25) # Prepare the data (max 15% empty space)   
+      freq <- colSums(as.matrix(dtm)) # Find word frequencies   
+      dark2 <- brewer.pal(6, "Dark2")   
+      wordcloud(names(freq), freq, max.words=150, rot.per=0.1, colors=dark2)  
+    }
+
 ![](http://carvalhodeoliveiral.students.cofc.edu/pictures/Rplot.png)
 ![](http://carvalhodeoliveiral.students.cofc.edu/pictures/Rplot02.png)
 
