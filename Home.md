@@ -54,16 +54,27 @@ See how the code works bellow.
         return(scores.df)
      }
 
-## The analysis could be better?
+## Approach and Methodology
 
-This kind of analysis that was used in this project was really simple if you look at it. It was a simple cross data frame validation. If we saw any words that we define as bad, give the code a bad score, if we see a word that we define as good give the comment a good score. We are just looking inside every comment to see if there is bad or good words.
+Several initial approaches were tried with the body of consumer content; the most
+meaningful analysis came from comparative methods. The specific procedures we used to obtain
+our results are detailed herein.
 
-But today there is better ways to make this kind of sentiment analysis. And the way to do that is evaluating the comments semantically and not just syntactically. Using some libraries for R or Python we could have done some semathical approach of the comments looking for to see if the whole comment is or not good. 
-For example:
+In the coding process, a random sample (~10,000 posts) of the consumer content was
+divided into 5 categories: content mentioning BankA(1), BankB(2), BankC(3), BankD(4), or
+none of the four banks(0). By using a sentiment analysis patch in the code, content was
+categorized as positive or negative, and each of the 5 categories was then scored according to
+their amount of positive vs. negative content. This gives a rough idea of how consumers
+perceive each bank on a large scale.
 
-	* If one of the comments was: “The bankA is not a good bank”
+For a deeper analysis, a semi­random sample of 80 content posts was taken and given
+extra classifications according to topic, cause of post, and audience. This sample was obtained by
+taking a random sample of 100 content posts from the first four categories, keeping with the
+comparative method used so far, and then determining which posts out of the 100 were
+meaningful. The information gleaned from this analysis, combined with our coded analysis,
+provided us with a cohesive narrative regarding why people post, what they post about, and who
+their audience is, and how each bank is regarded comparatively.
 
-Our current code would probably treat that as an irrelevant comment, since you have a negative word (not) and a positive word (good), but if we have used some libraries that treated the comments and words as vectors, the good analysis would give us back a bigger vector that would related the word “not” and the word “good”, and it would understand that the combination of those two is a negative thing.
 
 ## The graphics
 
@@ -146,3 +157,17 @@ The 0 are for those comments that did not have any bank informed or have multipl
 
 Also there were made 4 word clouds for each one of the banks with the words that appeared the most in the comments of each of the banks.
 (See the word clouds and the code bellow.)
+
+![](http://carvalhodeoliveiral.students.cofc.edu/pictures/Rplot.png)
+![](http://carvalhodeoliveiral.students.cofc.edu/pictures/Rplot02.png)
+
+## The analysis could be better?
+
+This kind of analysis that was used in this project was really simple if you look at it. It was a simple cross data frame validation. If we saw any words that we define as bad, give the code a bad score, if we see a word that we define as good give the comment a good score. We are just looking inside every comment to see if there is bad or good words.
+
+But today there is better ways to make this kind of sentiment analysis. And the way to do that is evaluating the comments semantically and not just syntactically. Using some libraries for R or Python we could have done some semantic approach of the comments looking for to see if the whole comment is or not good. 
+For example:
+
+	* If one of the comments was: “The bankA is not a good bank”
+
+Our current code would probably treat that as an irrelevant comment, since you have a negative word (not) and a positive word (good), but if we have used some libraries that treated the comments and words as vectors, the good analysis would give us back a bigger vector that would related the word “not” and the word “good”, and it would understand that the combination of those two is a negative thing.
